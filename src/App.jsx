@@ -21,8 +21,8 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   return <main>
     <header className="topbar"><a className="wordmark" href="#home">B<span>.</span></a>
-      <nav className={menuOpen ? 'nav-links open' : 'nav-links'}>{nav.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<a className="nav-resume" href={`${import.meta.env.BASE_URL}BharathvajM_Developer_Resume.pdf`} download>DOWNLOAD CV <ArrowUpRight size={13}/></a></nav>
-      <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X/> : <Menu/>}</button>
+      <nav id="primary-navigation" className={menuOpen ? 'nav-links open' : 'nav-links'}>{nav.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<a className="nav-resume" href={`${import.meta.env.BASE_URL}BharathvajM_Developer_Resume.pdf`} download>DOWNLOAD CV <ArrowUpRight size={13}/></a></nav>
+      <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen} aria-controls="primary-navigation">{menuOpen ? <X/> : <Menu/>}</button>
     </header>
     <section className="hero page-wrap" id="home">
       <div className="hero-kicker"><span className="status-dot"/> AVAILABLE FOR OPPORTUNITIES <span className="kicker-line"/></div>
