@@ -1,3 +1,4 @@
+import React from 'react';
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Sun, Moon, Send } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
