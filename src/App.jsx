@@ -25,6 +25,12 @@ export default function App() {
     localStorage.setItem('portfolio-theme', darkMode ? 'dark' : 'light');
   }, [darkMode]);
   useEffect(() => {
+    if (!menuOpen) return;
+    const closeOnEscape = event => { if (event.key === 'Escape') setMenuOpen(false); };
+    document.addEventListener('keydown', closeOnEscape);
+    return () => document.removeEventListener('keydown', closeOnEscape);
+  }, [menuOpen]);
+  useEffect(() => {
     const targets = document.querySelectorAll('.hero-main, .intro-inner, .content-section, .project-card, .skill-card, .experience-row, .education-row, .footer-main');
     targets.forEach(el => el.classList.add('reveal'));
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
@@ -43,7 +49,7 @@ export default function App() {
   return <main>
     <a className="skip-link" href="#about">Skip to content</a>
     <header className="topbar"><a className="wordmark" href="#home">B<span>.</span></a>
-      <button className="theme-toggle" onClick={() => setDarkMode(value => !value)} aria-label={darkMode ? "Switch to light theme" : "Switch to dark theme"} title={darkMode ? "Switch to light theme" : "Switch to dark theme"}>{darkMode ? <Sun size={17}/> : <Moon size={17}/>}</button><nav id="primary-navigation" className={menuOpen ? 'nav-links open' : 'nav-links'}>{nav.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<a className="nav-resume" href={`${import.meta.env.BASE_URL}BharathvajM_Developer_Resume.pdf`} download>DOWNLOAD CV <ArrowUpRight size={13}/></a></nav>
+      <button className="theme-toggle" onClick={() => setDarkMode(value => !value)} aria-label={darkMode ? "Switch to light theme" : "Switch to dark theme"} title={darkMode ? "Switch to light theme" : "Switch to dark theme"}>{darkMode ? <Sun size={17}/> : <Moon size={17}/>}</button><nav aria-label="Primary navigation" id="primary-navigation" className={menuOpen ? 'nav-links open' : 'nav-links'}>{nav.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<a className="nav-resume" href={`${import.meta.env.BASE_URL}BharathvajM_Developer_Resume.pdf`} download>DOWNLOAD CV <ArrowUpRight size={13}/></a></nav>
       <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen} aria-controls="primary-navigation">{menuOpen ? <X/> : <Menu/>}</button>
     </header>
     <section className="hero page-wrap" id="home">
