@@ -1,5 +1,5 @@
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Layers3, Database, Cloud } from 'lucide-react';
-import React, { useState } from 'react';
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Layers3, Database, Cloud, Sun, Moon, Send } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
 
 const skills = [
   { title: 'Backend', icon: Code2, items: ['Java', 'Spring Boot', 'Spring MVC', 'Spring Security', 'Hibernate', 'REST APIs', 'Microservices'] },
@@ -19,9 +19,30 @@ function SectionLabel({ number, children }) { return <div className="section-lab
 
 export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [darkMode, setDarkMode] = useState(() => localStorage.getItem('portfolio-theme') === 'dark');
+  useEffect(() => {
+    document.documentElement.dataset.theme = darkMode ? 'dark' : 'light';
+    localStorage.setItem('portfolio-theme', darkMode ? 'dark' : 'light');
+  }, [darkMode]);
+  useEffect(() => {
+    const targets = document.querySelectorAll('.hero-main, .intro-inner, .content-section, .project-card, .skill-card, .experience-row, .education-row, .footer-main');
+    targets.forEach(el => el.classList.add('reveal'));
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.isIntersecting) { entry.target.classList.add('is-visible'); observer.unobserve(entry.target); }
+    }), { threshold: 0.12 });
+    targets.forEach(el => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+  const handleContactSubmit = (event) => {
+    event.preventDefault();
+    const data = new FormData(event.currentTarget);
+    const subject = encodeURIComponent('Portfolio enquiry from ' + data.get('name'));
+    const body = encodeURIComponent('Name: ' + data.get('name') + '\nEmail: ' + data.get('email') + '\n\n' + data.get('message'));
+    window.location.href = 'mailto:bharathvajshanthi2003@gmail.com?subject=' + subject + '&body=' + body;
+  };
   return <main>
     <header className="topbar"><a className="wordmark" href="#home">B<span>.</span></a>
-      <nav id="primary-navigation" className={menuOpen ? 'nav-links open' : 'nav-links'}>{nav.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<a className="nav-resume" href={`${import.meta.env.BASE_URL}BharathvajM_Developer_Resume.pdf`} download>DOWNLOAD CV <ArrowUpRight size={13}/></a></nav>
+      <button className="theme-toggle" onClick={() => setDarkMode(value => !value)} aria-label={darkMode ? "Switch to light theme" : "Switch to dark theme"} title={darkMode ? "Switch to light theme" : "Switch to dark theme"}>{darkMode ? <Sun size={17}/> : <Moon size={17}/>}</button><nav id="primary-navigation" className={menuOpen ? 'nav-links open' : 'nav-links'}>{nav.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<a className="nav-resume" href={`${import.meta.env.BASE_URL}BharathvajM_Developer_Resume.pdf`} download>DOWNLOAD CV <ArrowUpRight size={13}/></a></nav>
       <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation" aria-expanded={menuOpen} aria-controls="primary-navigation">{menuOpen ? <X/> : <Menu/>}</button>
     </header>
     <section className="hero page-wrap" id="home">
@@ -37,6 +58,6 @@ export default function App() {
     <section className="content-section page-wrap" id="experience"><SectionLabel number="03">EXPERIENCE</SectionLabel><div className="experience-row"><div className="experience-date">MAY 2025 — PRESENT</div><div><h3>Java Full Stack Developer Intern</h3><p className="company">Techietact Solutions OPC Pvt. Ltd. <span>· Chennai</span></p><p className="experience-desc">Contributing to full-stack application development using Spring Boot, Angular, Hibernate, and MySQL. Working on REST APIs, CRUD workflows, authentication, and collaborative Agile development.</p><div className="tag-list"><span>Spring Boot</span><span>Angular</span><span>Hibernate</span><span>MySQL</span><span>JWT</span></div></div></div></section>
     <section className="content-section work-section" id="work"><div className="page-wrap"><SectionLabel number="04">SELECTED WORK</SectionLabel><div className="section-heading-row"><h2>Built to solve.<br/><span>Made to scale.</span></h2><p>A selection of projects exploring backend engineering, distributed systems, and user-focused interfaces.</p></div><div className="project-grid">{projects.map(project => <article className="project-card" key={project.number}><div className="project-number">{project.number} <span>— {project.type}</span></div>{project.image && <div className="project-image"><img src={`${import.meta.env.BASE_URL}${project.image}`} alt={`${project.name} project preview`} loading="lazy" decoding="async" /></div>}<div className="project-body"><div><h3>{project.name}</h3><p>{project.description}</p><div className="tag-list">{project.stack.map(s => <span key={s}>{s}</span>)}</div><p className="project-detail-line">{project.detail}</p></div>{project.href ? <a className="project-link" href={project.href} target="_blank" rel="noreferrer" aria-label={'Open ' + project.name}><ArrowUpRight/></a> : <span className="project-link project-link-muted" title="Repository link not published"><ArrowUpRight/></span>}</div></article>)}</div></div></section>
     <section className="content-section page-wrap" id="education"><SectionLabel number="05">EDUCATION</SectionLabel><div className="education-row"><div className="education-year">B.E. · COMPUTER SCIENCE</div><div><h3>KSR College of Engineering</h3><p>Namakkal, Tamil Nadu</p></div><div className="education-score">CGPA <strong>7.3</strong></div></div></section>
-    <footer className="footer" id="contact"><div className="page-wrap"><SectionLabel number="06">GET IN TOUCH</SectionLabel><div className="footer-main"><h2>Have a good<br/>project in mind<span>?</span></h2><a href="mailto:bharathvajshanthi2003@gmail.com" className="email-cta">LET'S BUILD SOMETHING <ArrowUpRight/></a></div><div className="footer-bottom"><a className="wordmark" href="#home">B<span>.</span></a><span>DESIGNED & BUILT BY BHARATHVAJ · 2026</span><div className="social-links"><a href="https://github.com/Bharathvaj-Dev" target="_blank" rel="noreferrer" aria-label="GitHub"><Github/></a><a href="https://www.linkedin.com/in/bharathvaj-maruthanayagam-/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin/></a><a href="mailto:bharathvajshanthi2003@gmail.com" aria-label="Email"><Mail/></a></div></div></div></footer>
+    <footer className="footer" id="contact"><div className="page-wrap"><SectionLabel number="06">GET IN TOUCH</SectionLabel><div className="footer-main"><div><h2>Have a good<br/>project in mind<span>?</span></h2><a href="mailto:bharathvajshanthi2003@gmail.com" className="email-cta">LET'S BUILD SOMETHING <ArrowUpRight/></a></div><form className="contact-form" onSubmit={handleContactSubmit}><label>Your name<input name="name" type="text" placeholder="Name" required /></label><label>Email address<input name="email" type="email" placeholder="you@example.com" required /></label><label>Message<textarea name="message" rows="4" placeholder="Tell me about your project..." required /></label><button type="submit">SEND MESSAGE <Send size={14}/></button><p>Opens your email app to send the message.</p></form></div><div className="footer-bottom"><a className="wordmark" href="#home">B<span>.</span></a><span>DESIGNED & BUILT BY BHARATHVAJ · 2026</span><div className="social-links"><a href="https://github.com/Bharathvaj-Dev" target="_blank" rel="noreferrer" aria-label="GitHub"><Github/></a><a href="https://www.linkedin.com/in/bharathvaj-maruthanayagam-/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin/></a><a href="mailto:bharathvajshanthi2003@gmail.com" aria-label="Email"><Mail/></a></div></div></div></footer>
   </main>;
 }
