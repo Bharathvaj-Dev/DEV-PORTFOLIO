@@ -122,3 +122,47 @@ html[data-theme="dark"] .nav-links{border-color:#41413d;box-shadow:0 12px 30px r
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
 .reveal.is-visible{opacity:1;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){.reveal,.reveal.is-visible{opacity:1;transform:none;transition:none}}
+
+
+/* Mobile and tablet layout refinements */
+@media(max-width:900px){
+  .topbar{height:76px}
+  .menu-toggle,.theme-toggle{min-width:42px;min-height:42px}
+  .nav-links{max-width:calc(100vw - 48px)}
+  .hero-index{font-size:9px}
+}
+@media(max-width:520px){
+  .page-wrap{width:calc(100% - 40px)}
+  .topbar{padding-inline:20px}
+  .hero{min-height:620px;padding-top:82px}
+  .hero-main{margin-top:58px;gap:28px}
+  .hero h1{font-size:clamp(48px,13.2vw,66px)}
+  .hero-bottom{bottom:26px;align-items:flex-start;flex-direction:column;gap:8px}
+  .hero-bottom span:first-child{max-width:none}
+  .hero-index{top:24px;right:0}
+  .intro-inner{padding-block:30px}
+  .content-section{padding-block:68px}
+  .about-heading{align-items:flex-end;gap:12px}
+  .about-grid h2,.section-heading-row h2{font-size:clamp(38px,10.5vw,46px)}
+  .about-photo{flex-basis:96px;height:124px}
+  .about-meta{gap:28px;flex-wrap:wrap}
+  .project-grid .project-card{padding-block:25px}
+  .project-grid .project-body{grid-template-columns:minmax(0,1fr) 36px;gap:10px}
+  .project-grid .project-link{width:36px;height:36px}
+  .project-image{aspect-ratio:16/10}
+  .footer{padding-top:68px}
+  .footer-main{padding-block:48px 58px;gap:38px}
+  .footer-main h2{font-size:clamp(48px,13vw,58px)}
+  .contact-form{min-width:0}
+  .contact-form input,.contact-form textarea{min-width:0;font-size:16px}
+  .footer-bottom{align-items:flex-start}
+  .social-links{gap:16px}
+}
+@media(max-width:360px){
+  .page-wrap{width:calc(100% - 32px)}
+  .topbar{padding-inline:16px}
+  .hero h1{font-size:47px}
+  .about-grid h2,.section-heading-row h2{font-size:37px}
+  .about-photo{flex-basis:84px;height:112px}
+  .hero-kicker{font-size:8px;gap:8px}
+}
