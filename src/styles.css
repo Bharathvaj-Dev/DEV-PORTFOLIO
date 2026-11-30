@@ -90,3 +90,15 @@ html[data-theme="dark"] .contact-form label,html[data-theme="dark"] .contact-for
 .contact-form button{justify-self:start;display:flex;align-items:center;gap:12px;padding:12px 16px;background:#f3f2ee;color:#171717;border:0;font:10px var(--mono);cursor:pointer}
 .contact-form p{margin:0;font:10px var(--mono);color:#77766f}
 @media(max-width:800px){.footer-main{flex-direction:column;gap:50px}.contact-form{width:100%}}
+
+
+/* Accessibility, keyboard navigation, and final responsive polish */
+.skip-link{position:fixed;z-index:100;top:12px;left:12px;padding:12px 16px;background:var(--ink);color:var(--paper);font:11px var(--mono);transform:translateY(-160%);transition:transform .2s}
+.skip-link:focus{transform:translateY(0)}
+:focus-visible{outline:2px solid #777e68;outline-offset:4px}
+html{scroll-padding-top:24px}
+.education-school{margin-top:28px;padding-top:28px;border-top:1px solid var(--line)}
+.contact-form input:focus-visible,.contact-form textarea:focus-visible{outline:2px solid #aaa89f;outline-offset:2px}
+.contact-form button:hover{opacity:.82}
+@media(max-width:520px){.education-school{margin-top:20px;padding-top:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
