@@ -102,3 +102,16 @@ html{scroll-padding-top:24px}
 .contact-form button:hover{opacity:.82}
 @media(max-width:520px){.education-school{margin-top:20px;padding-top:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Tablet navigation: keep the header usable before the phone breakpoint */
+@media(max-width:900px){
+  .topbar{position:relative}
+  .menu-toggle{display:block;color:var(--ink);cursor:pointer;padding:7px}
+  .nav-links{display:none;position:absolute;z-index:30;top:82px;right:24px;min-width:230px;padding:24px;background:var(--paper);border:1px solid var(--line);box-shadow:0 12px 30px rgba(0,0,0,.08);flex-direction:column;align-items:flex-start;gap:20px}
+  .nav-links.open{display:flex}
+}
+@media(max-width:520px){
+  .nav-links{top:70px;left:0;right:0;min-width:0;box-shadow:none;border-left:0;border-right:0}
+}
+html[data-theme="dark"] .nav-links{border-color:#41413d;box-shadow:0 12px 30px rgba(0,0,0,.25)}
