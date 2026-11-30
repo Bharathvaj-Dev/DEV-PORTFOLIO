@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Layers3, Database, Cloud } from 'lucide-react';
-import { useState } from 'react';
+import React, { useState } from 'react';
 
 const skills = [
   { title: 'Backend', icon: Code2, items: ['Java', 'Spring Boot', 'Spring MVC', 'Spring Security', 'Hibernate', 'REST APIs', 'Microservices'] },
