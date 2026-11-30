@@ -1,5 +1,5 @@
-@import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
 :root{font-family:Manrope,sans-serif;color:#171717;background:#f3f2ee;font-synthesis:none;text-rendering:optimizeLegibility;--paper:#f3f2ee;--ink:#171717;--muted:#77766f;--line:#d8d6cf;--mono:'DM Mono',monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}a{color:inherit;text-decoration:none}button{font:inherit}.page-wrap{width:min(1160px,calc(100% - 96px));margin:0 auto}
 .topbar{height:82px;padding:0 max(48px,calc((100vw - 1160px)/2));display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.wordmark{font-size:30px;font-weight:800;letter-spacing:-3px}.wordmark span,.footer-main h2 span{color:#8b8980}.nav-links{display:flex;align-items:center;gap:38px;font:11px var(--mono);letter-spacing:.04em}.nav-links a:hover{opacity:.55}.nav-resume{display:flex;align-items:center;gap:8px;border:1px solid #aaa89f;padding:11px 14px}.menu-toggle{display:none;background:none;border:0}
