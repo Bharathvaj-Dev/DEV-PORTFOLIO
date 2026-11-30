@@ -15,3 +15,26 @@ export const projects = [
 ];
 export const nav = [['About', '#about'], ['Skills', '#skills'], ['Experience', '#experience'], ['Work', '#work'], ['Education', '#education'], ['Contact', '#contact']];
 export const CONTACT = { email: 'bharathvajshanthi2003@gmail.com' };
+
+export const experience = [
+  {
+    period: 'SEP 2026 — PRESENT',
+    role: 'Java Full Stack Developer',
+    company: 'CONPRG Technologies',
+    location: '',
+    summary: 'Working as a Java Full Stack Developer, building and enhancing full-stack applications with a focus on backend services, microservices, and modern frontend development.',
+    stack: ['Java 21', 'Spring Boot', 'Spring Cloud', 'Spring Security', 'JWT', 'Hibernate', 'REST APIs', 'Microservices', 'PostgreSQL', 'React', 'Docker', 'AWS SQS', 'LocalStack', 'Prometheus', 'Grafana', 'OpenTelemetry', 'Jaeger', 'Loki'],
+  },
+  {
+    period: 'MAY 2025 — AUG 2026',
+    role: 'Java Full Stack Developer Intern',
+    company: 'Techietact Solutions OPC Pvt. Ltd.',
+    location: 'Chennai',
+    summary: 'Contributing to full-stack application development using Spring Boot, Angular, Hibernate, and MySQL. Working on REST APIs, CRUD workflows, authentication, and collaborative Agile development.',
+    stack: ['Spring Boot', 'Angular', 'Hibernate', 'MySQL', 'JWT'],
+  },
+];
+export const education = [
+  { level: 'B.E. · COMPUTER SCIENCE', institution: 'KSR College of Engineering', location: 'Namakkal, Tamil Nadu', scoreLabel: 'CGPA', score: '7.3' },
+  { level: 'HIGHER SECONDARY', institution: 'Bharathi Higher Secondary School', location: 'Namakkal, Tamil Nadu', scoreLabel: 'SCHOOL', score: '' },
+];
