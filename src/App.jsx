@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Code2, Layers3, Database, Cloud, Sun, Moon, Send } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Github, Linkedin, Mail, Menu, X, Sun, Moon, Send } from 'lucide-react';
 import React, { useEffect, useState } from 'react';
 
 import { skills, projects, nav, CONTACT } from './config.js';
