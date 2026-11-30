@@ -46,7 +46,7 @@ export default function App() {
     const body = encodeURIComponent('Name: ' + data.get('name') + '\nEmail: ' + data.get('email') + '\n\n' + data.get('message'));
     window.location.href = 'mailto:bharathvajshanthi2003@gmail.com?subject=' + subject + '&body=' + body;
   };
-  return <main>
+  return <main className="min-h-screen">
     <a className="skip-link" href="#about">Skip to content</a>
     <header className="topbar"><a className="wordmark" href="#home">B<span>.</span></a>
       <button className="theme-toggle" onClick={() => setDarkMode(value => !value)} aria-label={darkMode ? "Switch to light theme" : "Switch to dark theme"} title={darkMode ? "Switch to light theme" : "Switch to dark theme"}>{darkMode ? <Sun size={17}/> : <Moon size={17}/>}</button><nav aria-label="Primary navigation" id="primary-navigation" className={menuOpen ? 'nav-links open' : 'nav-links'}>{nav.map(([label, href]) => <a key={label} href={href} onClick={() => setMenuOpen(false)}>{label}</a>)}<a className="nav-resume" href={`${import.meta.env.BASE_URL}BharathvajM_Developer_Resume.pdf`} download>DOWNLOAD CV <ArrowUpRight size={13}/></a></nav>
