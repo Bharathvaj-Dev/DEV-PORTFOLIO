@@ -1,29 +1,42 @@
-# Bharathvaj — Developer Portfolio
+# Bharathvaj Maruthanayagam — Developer Portfolio
 
-A minimal, monochrome developer portfolio built with React and Vite. The visual direction takes cues from editorial typography and the Minimal Mono aesthetic.
+Personal portfolio of Bharathvaj Maruthanayagam, a Java Full Stack Developer interested in backend engineering, microservices, and building practical web applications.
+
+**Live portfolio:** https://bharathvaj-dev.github.io/DEV-PORTFOLIO/
+
+## About
+
+- **Role:** Java Full Stack Developer
+- **Education:** B.E. Computer Science and Engineering, KSR College of Engineering
+- **Experience:** Java Full Stack Developer Intern at Techietact Solutions OPC Pvt. Ltd.
+- **Location:** Tamil Nadu, India
+
+## Featured projects
+
+- **Inventory Microservices** — Spring Boot microservices-based inventory platform with API Gateway, JWT security, asynchronous workflows, React dashboard, Docker, and observability.
+- **MyJobbie** — Job portal application with employer and job-seeker workflows, job postings, and applications.
+- **MySaleza CRM** — Customer relationship management application for leads, campaigns, products, and customer information.
+- **Sentiment Analysis Framework** — Python and NLP-based customer feedback sentiment analysis.
+- **Personal Portfolio** — Responsive React and Vite portfolio.
+
+## Technology
+
+Java, Spring Boot, Spring Security, Hibernate, REST APIs, Microservices, React, Angular, JavaScript, TypeScript, PostgreSQL, MySQL, MongoDB, Docker, AWS EC2, Git, GitHub, Maven, Postman, Swagger, and JIRA.
 
 ## Run locally
 
-```bash
+```cmd
 npm install
 npm run dev
 ```
 
-Create a production build:
+Create and preview a production build:
 
-```bash
+```cmd
 npm run build
 npm run preview
 ```
 
-## Personalization checklist
+## Built with
 
-- [ ] Add a professional portrait in the About section if desired.
-- [ ] Add real project screenshots to the Inventory Microservices case study.
-- [ ] Verify the contact email and LinkedIn URL in `src/App.jsx`.
-- [ ] Add a downloadable resume link.
-- [ ] Replace or expand project entries with verified project details.
-
-## Stack
-
-React, Vite, CSS, Lucide React.
+React, Vite, CSS, and Lucide React. The interface follows a minimal editorial monochrome design with responsive layouts, light/dark themes, scroll reveal, and a mail-app-based contact form.
