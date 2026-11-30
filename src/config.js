@@ -1,3 +1,5 @@
+import { Code2, Layers3, Database, Cloud } from 'lucide-react';
+
 export const skills = [
   { title: 'Backend', icon: Code2, items: ['Java', 'Spring Boot', 'Spring MVC', 'Spring Security', 'Hibernate', 'REST APIs', 'Microservices'] },
   { title: 'Frontend', icon: Layers3, items: ['React', 'Angular', 'JavaScript', 'TypeScript', 'HTML', 'CSS'] },
