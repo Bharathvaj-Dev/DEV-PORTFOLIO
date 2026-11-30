@@ -1,9 +1,13 @@
 # Portfolio public assets
 
+## Resume
+
 Place the latest resume PDF in this folder using the exact filename:
 
-`Bharathvaj_Resume.pdf`
+`BharathvajM_Developer_Resume.pdf`
 
-The site navigation already contains a download action for this file. The PDF is intentionally not replaced with a placeholder, so the download link will work once the real resume is added.
+The portfolio navigation links to this file for download.
 
-Optional personal portrait: add `profile.png` only if the About section is updated to use a real photo. The current design uses a clean BM monogram placeholder.
+## Portrait
+
+The About section currently uses a BM monogram placeholder. Add a genuine portrait only when the About component is updated to display it.
